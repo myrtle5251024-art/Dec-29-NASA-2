@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Day 29 The Gallaudet Eleven｜高中英文互動教學影片</title>
+<title>Day 29 The Gallaudet Eleven｜高中英文互動教學影片 v2</title>
 <style>
   :root {
     --bg-paper: #fdfbf7;
@@ -18,10 +19,7 @@
     --green-soft: #d1fae5;
     --red: #dc2626;
     --red-soft: #fee2e2;
-    --purple: #7c3aed;
-    --purple-soft: #f3e8ff;
     --card-bg: rgba(255, 255, 255, 0.94);
-    --border: #e2e8f0;
     --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
     --radius: 16px;
   }
@@ -42,7 +40,6 @@
     overflow-x: hidden;
   }
 
-  /* Landscape Force Fallback for iPhone / iframe */
   body.landscape-force {
     position: fixed;
     top: 0;
@@ -58,10 +55,10 @@
   .app-shell {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 16px 170px;
+    padding: 14px 16px 175px;
   }
 
-  /* Notebook 16:9 Stage Header */
+  /* Header */
   .top-header {
     position: relative;
     background: var(--card-bg);
@@ -90,7 +87,6 @@
     background: rgba(99, 102, 241, 0.35);
     transform: rotate(2.5deg);
   }
-
   .header-row {
     display: flex;
     flex-wrap: wrap;
@@ -127,6 +123,23 @@
     font-weight: 700;
     font-size: 0.82rem;
   }
+  .stamp-pill-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .stamp-pill-top.complete {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #34d399;
+  }
 
   .header-actions {
     display: flex;
@@ -144,16 +157,8 @@
     gap: 4px;
     border: 1px solid transparent;
   }
-  .conn-badge.online {
-    background: var(--green-soft);
-    color: #065f46;
-    border-color: #6ee7b7;
-  }
-  .conn-badge.offline {
-    background: #fef3c7;
-    color: #92400e;
-    border-color: #f59e0b;
-  }
+  .conn-badge.online { background: var(--green-soft); color: #065f46; border-color: #6ee7b7; }
+  .conn-badge.offline { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
 
   .btn {
     border: 1.5px solid #cbd5e1;
@@ -172,23 +177,10 @@
     font-family: inherit;
   }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
-  .btn:active { transform: translateY(0); }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   .btn-primary:hover { background: #4338ca; }
-  .btn-green {
-    background: var(--green);
-    color: #fff;
-    border-color: var(--green);
-  }
-  .btn-amber {
-    background: #fef3c7;
-    color: #92400e;
-    border-color: #f59e0b;
-  }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
   .btn-sm { padding: 4px 9px; font-size: 0.8rem; border-radius: 8px; }
 
   /* Student Check-in Bar */
@@ -204,10 +196,7 @@
     gap: 8px;
     font-size: 0.86rem;
   }
-  .checkin-bar.offline-warn {
-    background: #fffbeb;
-    border-color: #fbbf24;
-  }
+  .checkin-bar.offline-warn { background: #fffbeb; border-color: #fbbf24; }
   .checkin-bar input {
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
@@ -218,13 +207,9 @@
     width: 96px;
   }
   .checkin-bar input#inp-name { width: 118px; }
-  .checkin-status {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-    margin-left: auto;
-  }
+  .checkin-status { font-size: 0.8rem; color: var(--ink-soft); margin-left: auto; }
 
-  /* Paragraph Navigation Bar */
+  /* Paragraph Navigation */
   .para-nav {
     display: flex;
     flex-wrap: wrap;
@@ -252,22 +237,11 @@
     border-color: var(--primary);
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
   }
-  .para-tab.done {
-    border-color: var(--green);
-    color: #065f46;
-    background: #ecfdf5;
-  }
-  .para-tab.done.active {
-    background: var(--green);
-    color: #fff;
-  }
-  .para-tab.locked {
-    opacity: 0.62;
-    background: #f1f5f9;
-    cursor: not-allowed;
-  }
+  .para-tab.done { border-color: var(--green); color: #065f46; background: #ecfdf5; }
+  .para-tab.done.active { background: var(--green); color: #fff; }
+  .para-tab.locked { opacity: 0.62; background: #f1f5f9; cursor: not-allowed; }
 
-  /* Single-Page Full-Width 2-Page Switcher */
+  /* 2-Page Full-Width Switcher */
   .page-switcher {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -296,7 +270,7 @@
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
   }
 
-  /* Main Stage Card */
+  /* Main Stage */
   .stage-card {
     background: var(--card-bg);
     border: 2px solid #cbd5e1;
@@ -304,7 +278,6 @@
     padding: 20px;
     box-shadow: var(--shadow);
     min-height: 430px;
-    position: relative;
   }
   .stage-top-bar {
     display: flex;
@@ -325,7 +298,116 @@
     padding: 0 4px;
   }
 
-  /* Syntax Highlight Legend & Markup */
+  /* ==================== 單字點聽集點卡 (Vocabulary Stamp Card) ==================== */
+  .stamp-card-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px dashed #f59e0b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 18px 0 16px;
+  }
+  .stamp-card-box.all-done {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border-color: #10b981;
+    border-style: solid;
+  }
+  .stamp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stamp-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stamp-card-box.all-done .stamp-title { color: #065f46; }
+  .stamp-counter {
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: #fff;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #f59e0b;
+    color: #b45309;
+  }
+  .stamp-card-box.all-done .stamp-counter {
+    border-color: #10b981;
+    color: #047857;
+  }
+  .stamp-progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid rgba(245,158,11,0.35);
+  }
+  .stamp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #10b981);
+    transition: width 0.3s ease;
+  }
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 8px;
+  }
+  .stamp-slot {
+    position: relative;
+    background: rgba(255,255,255,0.9);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 11px;
+    padding: 8px 9px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .stamp-slot:hover {
+    border-color: #f59e0b;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(245,158,11,0.18);
+  }
+  .stamp-slot.stamped {
+    background: #ecfdf5;
+    border: 2px solid #10b981;
+  }
+  .stamp-slot.just-stamped {
+    animation: stampPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes stampPop {
+    0% { transform: scale(0.85); }
+    55% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  .stamp-icon { font-size: 1.15rem; line-height: 1; }
+  .stamp-word { font-weight: 800; font-size: 0.82rem; color: #1e293b; word-break: break-word; }
+  .stamp-zh { font-size: 0.72rem; color: #64748b; }
+  .stamp-celebrate {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1.5px solid #10b981;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  /* Syntax Highlight */
   .syntax-legend {
     display: none;
     flex-wrap: wrap;
@@ -350,13 +432,8 @@
   .syntax-on .syn-rel { background: #d1fae5; color: #065f46; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #10b981; }
   .syntax-on .syn-par { background: #f3e8ff; color: #6d28d9; padding: 1px 4px; border-radius: 4px; font-weight: 800; }
 
-  /* Passage Sentences */
-  .passage-box {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
+  /* Sentences */
+  .passage-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
   .sentence-item {
     position: relative;
     padding: 13px 16px;
@@ -395,14 +472,9 @@
     font-weight: 800;
     padding: 2px 10px;
     border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(239,68,68,0.4);
   }
   .sentence-item.clue-flash .clue-tag { display: inline-block; }
-  .sent-zh {
-    margin-top: 4px;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
+  .sent-zh { margin-top: 4px; font-size: 0.9rem; color: var(--ink-soft); }
   .sent-speak-btn {
     float: right;
     margin-left: 8px;
@@ -416,11 +488,11 @@
     cursor: pointer;
   }
 
-  /* Vocabulary Grid */
+  /* Vocab Cards */
   .section-subhead {
     font-size: 1rem;
     font-weight: 800;
-    margin: 18px 0 10px;
+    margin: 16px 0 10px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -436,9 +508,12 @@
     border: 1.5px solid #e2e8f0;
     border-radius: 12px;
     padding: 12px 14px;
-    transition: border-color 0.15s;
+    transition: all 0.16s;
   }
-  .vocab-card:hover { border-color: #818cf8; }
+  .vocab-card.listened {
+    border-color: #10b981;
+    background: #f0fdf4;
+  }
   .vocab-head {
     display: flex;
     align-items: center;
@@ -451,8 +526,18 @@
   .vocab-ipa { font-size: 0.8rem; color: #64748b; font-family: "Times New Roman", serif; }
   .vocab-zh { font-weight: 700; color: #0f766e; font-size: 0.92rem; margin: 3px 0 5px; }
   .vocab-ex { font-size: 0.82rem; color: #475569; line-height: 1.45; font-style: italic; }
+  .listened-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 5px;
+  }
 
-  /* Intro Overview Grid */
+  /* Overview */
   .overview-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -466,21 +551,11 @@
     border-radius: 12px;
     padding: 13px 14px;
   }
-  .overview-card .ov-tag {
-    font-weight: 800;
-    color: var(--primary);
-    font-size: 0.92rem;
-    margin-bottom: 5px;
-  }
+  .overview-card .ov-tag { font-weight: 800; color: var(--primary); font-size: 0.92rem; margin-bottom: 5px; }
   .overview-card p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
 
-  /* Page 2 Sub-Mode Switcher */
-  .submode-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
+  /* Page 2 */
+  .submode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .submode-btn {
     flex: 1 1 130px;
     padding: 9px 12px;
@@ -493,13 +568,8 @@
     color: var(--ink-soft);
     font-family: inherit;
   }
-  .submode-btn.active {
-    background: #fef3c7;
-    border-color: #f59e0b;
-    color: #92400e;
-  }
+  .submode-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
-  /* Usage Tip Box */
   .usage-tip-box {
     background: linear-gradient(135deg, #fff1f2, #fffbeb);
     border: 2px solid #fb7185;
@@ -518,12 +588,7 @@
     font-size: 0.88rem;
   }
 
-  /* 5-Point Cards */
-  .points-list {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
+  .points-list { display: flex; flex-direction: column; gap: 11px; }
   .point-card {
     background: #fff;
     border: 1.5px solid #e2e8f0;
@@ -565,7 +630,7 @@
     font-weight: 700;
   }
 
-  /* Notes Table & Active Recall Mask */
+  /* Notes Table & Mask */
   .notes-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -582,27 +647,10 @@
     overflow: hidden;
     border: 1.5px solid #cbd5e1;
   }
-  .notes-table th {
-    background: #1e293b;
-    color: #fff;
-    padding: 10px 12px;
-    text-align: left;
-    font-size: 0.88rem;
-  }
-  .notes-table td {
-    padding: 11px 12px;
-    border-top: 1px solid #e2e8f0;
-    font-size: 0.94rem;
-    line-height: 1.5;
-    vertical-align: middle;
-  }
+  .notes-table th { background: #1e293b; color: #fff; padding: 10px 12px; text-align: left; font-size: 0.88rem; }
+  .notes-table td { padding: 11px 12px; border-top: 1px solid #e2e8f0; font-size: 0.94rem; line-height: 1.5; vertical-align: middle; }
   .notes-table tr:nth-child(even) td { background: #f8fafc; }
-  .maskable {
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.15s;
-    position: relative;
-  }
+  .maskable { cursor: pointer; position: relative; }
   .mask-en .cell-en:not(.revealed),
   .mask-zh .cell-zh:not(.revealed) {
     background: #cbd5e1 !important;
@@ -621,14 +669,9 @@
     transform: translateY(-50%);
   }
 
-  /* Quiz Cards */
+  /* Quiz */
   .quiz-list { display: flex; flex-direction: column; gap: 14px; }
-  .quiz-card {
-    background: #fff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 15px 16px;
-  }
+  .quiz-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px 16px; }
   .quiz-card.correct { border-color: var(--green); background: #f0fdf4; }
   .quiz-card.wrong { border-color: var(--red); background: #fef2f2; }
   .quiz-badge {
@@ -653,20 +696,11 @@
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.14s;
   }
   .quiz-opt:hover { border-color: var(--primary); background: #f5f7ff; }
   .quiz-opt.is-correct { background: #d1fae5; border-color: #059669; color: #065f46; }
   .quiz-opt.is-wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .quiz-feedback {
-    margin-top: 10px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 0.86rem;
-    line-height: 1.55;
-    display: none;
-  }
-  .quiz-feedback.show { display: block; }
+  .quiz-feedback { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 0.86rem; line-height: 1.55; }
   .quiz-feedback.ok { background: #d1fae5; color: #065f46; }
   .quiz-feedback.err { background: #fee2e2; color: #991b1b; }
 
@@ -683,7 +717,7 @@
     gap: 10px;
   }
 
-  /* Floating Bilingual Subtitle Bar */
+  /* Subtitles & Player Dock */
   .subtitle-bar {
     position: fixed;
     left: 50%;
@@ -714,7 +748,6 @@
     border-radius: 999px;
   }
 
-  /* Sticky Bottom Player Control Bar */
   .player-dock {
     position: fixed;
     left: 0;
@@ -727,16 +760,8 @@
     z-index: 100;
     padding: 8px 14px 10px;
   }
-  .player-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .progress-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 7px;
-  }
+  .player-inner { max-width: 1100px; margin: 0 auto; }
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
   .progress-track {
     flex: 1;
     height: 9px;
@@ -744,7 +769,6 @@
     border-radius: 999px;
     overflow: hidden;
     cursor: pointer;
-    position: relative;
   }
   .progress-fill {
     height: 100%;
@@ -761,19 +785,8 @@
     min-width: 92px;
     text-align: right;
   }
-  .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .ctrl-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .ctrl-select {
     border: 1.5px solid #cbd5e1;
     border-radius: 9px;
@@ -794,18 +807,10 @@
     cursor: pointer;
     font-family: inherit;
   }
-  .toggle-pill.active {
-    background: #eef2ff;
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-  .toggle-pill.shadow-on {
-    background: #fef3c7;
-    border-color: #f59e0b;
-    color: #92400e;
-  }
+  .toggle-pill.active { background: #eef2ff; border-color: var(--primary); color: var(--primary); }
+  .toggle-pill.shadow-on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
-  /* Achievement Modal */
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -820,7 +825,7 @@
   .modal-card {
     background: #fff;
     border-radius: 20px;
-    max-width: 560px;
+    max-width: 580px;
     width: 100%;
     max-height: 88vh;
     overflow-y: auto;
@@ -830,9 +835,12 @@
   }
   .stat-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     margin: 14px 0;
+  }
+  @media (min-width: 480px) {
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
   }
   .stat-box {
     background: #f8fafc;
@@ -841,8 +849,8 @@
     padding: 10px 8px;
     text-align: center;
   }
-  .stat-val { font-size: 1.2rem; font-weight: 900; color: var(--primary); }
-  .stat-lbl { font-size: 0.76rem; color: var(--ink-soft); margin-top: 2px; }
+  .stat-val { font-size: 1.15rem; font-weight: 900; color: var(--primary); }
+  .stat-lbl { font-size: 0.74rem; color: var(--ink-soft); margin-top: 2px; }
   .wrong-review-box {
     background: #fffbeb;
     border: 1.5px solid #fcd34d;
@@ -895,6 +903,7 @@
         <div class="title-sub">
           <span>化弱勢為力量的太空幕後英雄</span>
           <span class="duration-pill" id="header-duration">🎬 影片全長：計算中...</span>
+          <span class="stamp-pill-top" id="header-stamp-pill">🎟️ 單字集點：0 / 16</span>
         </div>
       </div>
       <div class="header-actions">
@@ -918,9 +927,9 @@
   <!-- Paragraph Navigation -->
   <nav class="para-nav" id="para-nav"></nav>
 
-  <!-- Single-Page Full-Width 2-Page Switcher -->
+  <!-- 2-Page Full-Width Switcher -->
   <div class="page-switcher">
-    <button class="page-tab-btn active" id="tab-page1" onclick="switchPage(1)">📖 第 1 頁：課文與單字</button>
+    <button class="page-tab-btn active" id="tab-page1" onclick="switchPage(1)">📖 第 1 頁：課文與單字（含集點卡）</button>
     <button class="page-tab-btn" id="tab-page2" onclick="switchPage(2)">✏️ 第 2 頁：講解・筆記・測驗</button>
   </div>
 
@@ -977,6 +986,10 @@
         <div class="stat-lbl">累計學習時間</div>
       </div>
       <div class="stat-box">
+        <div class="stat-val" id="ach-stamps">0 / 16</div>
+        <div class="stat-lbl">單字點聽集點</div>
+      </div>
+      <div class="stat-box">
         <div class="stat-val" id="ach-acc">0%</div>
         <div class="stat-lbl">一次答對率</div>
       </div>
@@ -999,7 +1012,14 @@
 const GAS_WEB_APP_URL = "";
 
 // ==================== 2. 課程資料 ====================
-const LESSON = {"meta": {"unit": "Day 29", "title": "The Gallaudet Eleven (Part 2)", "subtitle": "化弱勢為力量的太空幕後英雄｜高中英文互動教學影片", "source": "Studio Classroom 空中英語教室 Day 29 (p.55–56)"}, "vocabGroups": {"p1": [{"word": "consent", "pos": "(v)", "ipa": "[kənˈsɛnt]", "zh": "同意；允許", "ex": "He provided information to the media but did not consent to have his name used in their reports."}, {"word": "NASA", "pos": "(abbr)", "ipa": "[ˈnæsə]", "zh": "美國國家航空暨太空總署 (National Aeronautics and Space Administration)", "ex": "The 11 volunteers consented to participate in NASA's experiments."}, {"word": "recruit", "pos": "(v)", "ipa": "[rɪˈkrut]", "zh": "招聘；徵募", "ex": "Many teams are trying to recruit this star basketball player."}, {"word": "behind the scenes", "pos": "(phr)", "ipa": "", "zh": "幕後地", "ex": "These volunteers worked behind the scenes to help astronauts reach space."}], "p2": [{"word": "centrifuge", "pos": "(n)", "ipa": "[ˈsɛntrəˌfjudʒ]", "zh": "離心機", "ex": "They included spinning the men around in a centrifuge."}, {"word": "simulate", "pos": "(v)", "ipa": "[ˈsɪmjəˌlet]", "zh": "模擬；模仿", "ex": "These training materials for doctors are meant to simulate what it's like to treat real patients."}, {"word": "astronaut", "pos": "(n)", "ipa": "[ˈæstrəˌnɔt]", "zh": "太空人", "ex": "They simulated the forces astronauts would feel when launching into space."}, {"word": "rotate", "pos": "(v)", "ipa": "[ˈrotet]", "zh": "旋轉，轉動", "ex": "The earth rotates once every 24 hours, which is why we have day and night."}, {"word": "spacecraft", "pos": "(n)", "ipa": "[ˈspesˌkræft]", "zh": "太空船", "ex": "The spacecraft was in space for 90 days."}, {"word": "midst", "pos": "(n)", "ipa": "[mɪdst]", "zh": "中間，當中", "ex": "The bird's red feathers stood out in the midst of the falling snow."}, {"word": "gravity", "pos": "(n)", "ipa": "[ˈgrævɪti]", "zh": "重力，引力", "ex": "Gravity causes objects to fall to earth and also keeps the earth moving around the sun."}], "p3": [{"word": "indispensable", "pos": "(adj)", "ipa": "[ˌɪndɪˈspɛnsəbəl]", "zh": "不可或缺的", "ex": "This part may be small, but it is indispensable for the machine's function."}, {"word": "pave the way", "pos": "(phr)", "ipa": "", "zh": "鋪平道路 (for someone or something)", "ex": "Their courage and openness to these experiments paved the way for those who did go into space."}, {"word": "immune", "pos": "(adj)", "ipa": "[ɪˈmjun]", "zh": "免疫的", "ex": "It's possible to become immune to some poisons by taking small amounts of them and gradually increasing the amount."}], "p4": [{"word": "in spite of", "pos": "(phr)", "ipa": "", "zh": "儘管；不顧 (something)", "ex": "These men made a difference, not in spite of their disabilities but because of them."}, {"word": "contradiction", "pos": "(n)", "ipa": "[ˌkɑntrəˈdɪkʃən]", "zh": "矛盾", "ex": "I found a contradiction between two official documents, so I need to figure out which one is correct."}]}, "sections": [{"id": "intro", "label": "🎯 開場總覽", "shortLabel": "開場", "title": "課程開場總覽：化弱勢為力量的太空幕後英雄", "introScriptZh": "哈囉同學們！歡迎來到 Day 29 精讀教室。今天看十一位聽障志願者如何協助 NASA 完成太空魔鬼測試！重點鎖定必考的 So 加形容詞倒裝句型，準備好筆記本，我們開始囉！", "introScriptEn": "Welcome to Day 29: The Gallaudet Eleven. Let's see how weakness became strength!", "overviewCards": [{"tag": "P1 志願投入", "desc": "十一位志願者不計風險，同意參與 NASA 實驗，為載人太空任務盡一份力。"}, {"tag": "P2 魔鬼測試 & 倒裝句", "desc": "離心機、旋轉室、巨浪小船測試！必考 Usage Tip：So intense were the waves that..."}, {"tag": "P3 關鍵貢獻", "desc": "證實內耳與暈動症的關聯，資訊不可或缺，為太空人鋪平道路。"}, {"tag": "P4 核心啟發", "desc": "not A but B 句型收尾：在對的環境下，看似弱點也能成為最強優勢。"}]}, {"id": "p1", "label": "P1 志願投入", "shortLabel": "P1", "title": "Paragraph 1：無畏未知的太空志願者", "sentences": [{"id": "p1-s1", "en": "The 11 volunteers consented to participate in NASA's experiments, not knowing how the experiments would affect them.", "zh": "這 11 位志願者同意參與美國國家航空暨太空總署的實驗，並不知道這些實驗會如何影響他們。", "markup": "<span class='syn-s'>The 11 volunteers</span> <span class='syn-v'>consented to participate</span> in NASA's experiments, <span class='syn-rel'>not knowing how the experiments would affect them</span>."}, {"id": "p1-s2", "en": "They chose to contribute to the effort to send people into space.", "zh": "他們選擇為將人類送上太空的努力做出貢獻。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>chose to contribute</span> to the effort <span class='syn-rel'>to send people into space</span>."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "<b>否定分詞構句：not + V-ing</b><br>句尾 <code>not knowing how...</code> 由 <code>and they did not know...</code> 簡化，表「在不知道…的情況下」。否定字 <b>not</b> 必須放在 V-ing 前面！<br><span class='tip-inline'>💡 例句：Not knowing what to say, Tom stayed silent.</span>", "scriptZh": "第一段文法，畫起 not knowing！這是否定分詞構句，表伴隨狀態。記住，not 一定要放在 V-ing 前面，絕不能寫 knowing not。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "<code>how the experiments would affect them</code> 為名詞子句當 knowing 的受詞（直述語序）；第二句 <code>to send people into space</code> 為不定詞修飾 <code>the effort</code>。", "scriptZh": "句構方面，how 引導名詞子句當受詞，用直述語序；第二句 to send people into space 是不定詞修飾名詞 the effort。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "從「未知的風險 (not knowing)」轉向「主動奉獻 (chose to contribute)」，營造出<b>敬佩與勇敢</b>的敘事語氣。", "scriptZh": "語氣先點出未知風險，再接主動選擇奉獻，凸顯他們的無畏與勇氣。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>consent to + V / N</b>（同意做…）<br>• <b>participate in</b>（參與…）<br>• <b>contribute to + N / V-ing</b>（對…做出貢獻，to 為介系詞！）", "scriptZh": "搭配詞必背：consent to 同意、participate in 參與，還有 contribute to，to 是介系詞，後面接名詞或 V-ing！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "本段為<b>承上啟下的過渡段</b>：先點出志願者的動機，為下段「高強度魔鬼實驗」鋪陳背景。", "scriptZh": "寫作架構上，這段精簡交代決心，順利銜接下一段的魔鬼測試。"}], "notes": [{"en": "consent to + V / N", "zh": "同意做某事／同意某事"}, {"en": "participate in + N", "zh": "參與…（= take part in）"}, {"en": "not knowing how + S + V", "zh": "否定分詞構句：在不知道如何…的情況下"}, {"en": "contribute to + N / V-ing", "zh": "對…做出貢獻（to 為介系詞）"}, {"en": "the effort to send people into space", "zh": "將人類送上太空的努力（不定詞修飾名詞）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The 11 volunteers knew clearly in advance how NASA's experiments would affect their bodies.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p1-s1", "concept": "P1 細節閱讀：not knowing how the experiments would affect them 表示他們事前並不知道實驗會如何影響身體。", "explain": "原文提到 not knowing how the experiments would affect them，表示他們其實不知道實驗會帶來什麼影響，卻仍勇敢同意參與。"}, {"type": "mc", "badge": "四選一單選", "q": "What is the closest meaning to the word \"consented\" in Paragraph 1?", "options": ["A. refused", "B. agreed", "C. complained", "D. hesitated"], "answer": 1, "clueSentenceId": "p1-s1", "concept": "P1 單字 consent (v) = agree（同意；允許）。", "explain": "consent (v) 意為「同意；允許」，與 agree 同義。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "_____ how the new policy would affect the students, the committee decided to hold a meeting first.", "options": ["A. Knowing not", "B. Not known", "C. Not knowing", "D. Didn't know"], "answer": 2, "clueSentenceId": "p1-s1", "concept": "P1 文法：主動否定分詞構句為 Not + V-ing（not 置於分詞前）。", "explain": "主詞 the committee 主動「不知道」，且分詞構句的否定詞 not 要放在 V-ing 之前，故選 C. Not knowing。"}]}, {"id": "p2", "label": "P2 魔鬼測試", "shortLabel": "P2", "title": "Paragraph 2：高強度實驗與必考倒裝句", "sentences": [{"id": "p2-s1", "en": "The experiments were intense.", "zh": "這些實驗非常劇烈。", "markup": "<span class='syn-s'>The experiments</span> <span class='syn-v'>were</span> intense."}, {"id": "p2-s2", "en": "They included spinning the men around in a centrifuge to simulate the forces astronauts would feel when launching into space.", "zh": "它們包括把這些人放進離心機裡旋轉，以模擬太空人發射升空時會感受到的力道。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>included</span> spinning the men around in a centrifuge to simulate the forces <span class='syn-rel'>(that) astronauts would feel when launching into space</span>."}, {"id": "p2-s3", "en": "They put them in a rotating room for 12 days to see how their bodies would adapt to something like life on a spacecraft.", "zh": "他們把他們關進旋轉室長達 12 天，以觀察他們的身體會如何適應類似太空船上的生活。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>put</span> them in a rotating room for 12 days to see <span class='syn-rel'>how their bodies would adapt to something like life on a spacecraft</span>."}, {"id": "p2-s4", "en": "They also sent them out on a small boat into a part of the ocean that was famous for its waves.", "zh": "他們還派他們搭著小船出海，前往一片以巨浪聞名的海域。", "markup": "<span class='syn-s'>They</span> <span class='syn-par'>also</span> <span class='syn-v'>sent</span> them out on a small boat into a part of the ocean <span class='syn-rel'>that was famous for its waves</span>."}, {"id": "p2-s5", "en": "So intense were the waves that the researchers developed motion sickness and ended the experiment early.", "zh": "海浪如此劇烈，以致研究人員都暈船了，只好提早結束實驗。", "markup": "<span class='syn-par'>So intense</span> <span class='syn-v'>were</span> <span class='syn-s'>the waves</span> <span class='syn-par'>that</span> <span class='syn-s'>the researchers</span> <span class='syn-v'>developed</span> motion sickness <span class='syn-par'>and</span> <span class='syn-v'>ended</span> the experiment early."}, {"id": "p2-s6", "en": "But the Gallaudet Eleven felt fine and even played cards in the midst of it.", "zh": "但加勞德特十一人卻感覺很好，甚至在巨浪當中打起撲克牌。", "markup": "<span class='syn-par'>But</span> <span class='syn-s'>the Gallaudet Eleven</span> <span class='syn-v'>felt</span> fine <span class='syn-par'>and</span> even <span class='syn-v'>played</span> cards in the midst of it."}], "usageTip": {"title": "🔥 Usage Tip：So + adj. + be + S + that... / Such + be + S + that...", "body": "這兩個句型是 <code>so ... that ...</code> 和 <code>such ... that ...</code> 的<b>倒裝形式</b>，表示「如此…以致…」，強調程度之高而導致某種結果。當 <b>so + 形容詞</b> 或 <b>such</b> 置於句首時，主句須採用<b>疑問句式倒裝語序</b>（be 動詞置於主詞之前，或將助動詞移到主詞前）。多見於正式書面語及文學作品。", "exampleEn": "So difficult was the exam that many students left before finishing it.", "exampleZh": "考試如此困難，以致許多學生還沒寫完就離開了。"}, "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點與 Usage Tip (必考倒裝句！)", "content": "<b>So + adj. + be(/aux) + S (+ V) + that ...</b><br>原句：The waves were so intense that...<br>倒裝：<b>So intense were the waves that</b>...<br>👉 <code>Such + be + S + that ...</code> 則強調名詞（片語）的性質或程度。<br><span class='tip-inline'>⭐ 課本例句：So difficult was the exam that many students left before finishing it.</span>", "scriptZh": "第二段是大魔王，紅字這句畫三顆星！So intense were the waves that，這是 Usage Tip 倒裝句！把 So 加形容詞搬到句首，後面主詞跟 be 動詞要倒裝成 were the waves。Such 放句首也會倒裝。背起來課本例句：So difficult was the exam that many students left before finishing it！"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "• <code>the forces (that) astronauts would feel</code>：省略受格關代 that。<br>• <code>when launching into space</code>：副詞子句簡化。<br>• <code>developed... and ended...</code> / <code>felt fine and even played cards</code>：過去式平行結構。", "scriptZh": "句構看兩點：when launching 是簡化的時間副詞子句；後面 developed 配 ended、felt 配 played，都是考點滿滿的過去式平行結構。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "用 <b>also</b> 堆疊三種測試，以 <b>So... that...</b> 拉高張力，最後用 <b>But</b> 反轉：研究員暈船收工，十一人卻淡定打牌！", "scriptZh": "語氣轉折超有戲！倒裝句把巨浪推到頂點，結果一個 But 大反轉，研究員吐到收工，十一人居然在巨浪中打牌！"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>include + V-ing</b>（包括做…）<br>• <b>adapt to + N / V-ing</b>（適應…）<br>• <b>be famous for</b>（以…聞名）<br>• <b>develop motion sickness</b>（產生暈動症）<br>• <b>in the midst of</b>（在…當中）", "scriptZh": "搭配詞速記：include 加 V-ing、adapt to 適應、be famous for 以什麼聞名、develop motion sickness 暈船，以及 in the midst of 在當中。"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "經典<b>「主題句 + 三重舉例 (Rule of Three)」</b>：先一句 <code>The experiments were intense.</code>，再舉離心機、旋轉室、巨浪小船三例，說服力滿分。", "scriptZh": "寫作架構示範了「主題句配三重舉例」，先說實驗劇烈，再用三個具體測試撐起論點，學測作文超好用！"}], "notes": [{"en": "So + adj. + be + S + that-clause", "zh": "如此…以致…（倒裝強調句型）"}, {"en": "Such + be + S + that-clause", "zh": "如此…以致…（強調名詞性質或程度）"}, {"en": "include + V-ing", "zh": "包括（做…）"}, {"en": "adapt to + N / V-ing", "zh": "適應…"}, {"en": "develop motion sickness", "zh": "產生暈動症／暈船"}, {"en": "in the midst of", "zh": "在…當中；正值…之時"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The ocean experiment was ended early because the Gallaudet Eleven got severe motion sickness.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p2-s5", "concept": "P2 細節對比：是研究人員 (the researchers) 暈船而提早結束實驗，加勞德特十一人反而感覺很好還打牌。", "explain": "暈船的是研究人員 (the researchers)，加勞德特十一人 felt fine and even played cards！"}, {"type": "mc", "badge": "四選一單選", "q": "Why did NASA put the volunteers in a rotating room for 12 days?", "options": ["A. To test how long they could stay awake", "B. To see how their bodies would adapt to life like that on a spacecraft", "C. To train them to become official astronauts", "D. To simulate the waves of the ocean"], "answer": 1, "clueSentenceId": "p2-s3", "concept": "P2 實驗目的：觀察身體如何適應類似太空船上的生活 (adapt to something like life on a spacecraft)。", "explain": "第三句明確寫到：to see how their bodies would adapt to something like life on a spacecraft。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題 (Usage Tip)", "q": "So _____ that many students left the room before finishing it.", "options": ["A. the exam was difficult", "B. was difficult the exam", "C. difficult was the exam", "D. difficult the exam was"], "answer": 2, "clueSentenceId": "p2-s5", "concept": "Usage Tip 倒裝公式：So + adj. + be + S + that...（形容詞緊跟 So，be 動詞移至主詞前）。", "explain": "依倒裝公式 So + adj. + be + S + that...，正確語序為 So difficult was the exam that...，故選 C！"}]}, {"id": "p3", "label": "P3 關鍵貢獻", "shortLabel": "P3", "title": "Paragraph 3：不可或缺的研究成果", "sentences": [{"id": "p3-s1", "en": "These experiments confirmed the role of the inner ear in motion sickness, which helped NASA figure out ways to overcome it.", "zh": "這些實驗證實了內耳在暈動症中所扮演的角色，這幫助 NASA 找出克服它的方法。", "markup": "<span class='syn-s'>These experiments</span> <span class='syn-v'>confirmed</span> the role of the inner ear in motion sickness, <span class='syn-rel'>which helped NASA figure out ways to overcome it</span>."}, {"id": "p3-s2", "en": "This information proved indispensable for developing NASA's space program.", "zh": "這項資訊被證明對發展 NASA 的太空計畫是不可或缺的。", "markup": "<span class='syn-s'>This information</span> <span class='syn-v'>proved</span> indispensable for developing NASA's space program."}, {"id": "p3-s3", "en": "Although none of the Gallaudet Eleven became astronauts, their courage and openness to these experiments paved the way for those who did go into space.", "zh": "儘管加勞德特十一人中沒有人成為太空人，但他們的勇氣和對這些實驗的開放態度，為那些真正進入太空的人鋪平了道路。", "markup": "<span class='syn-par'>Although</span> <span class='syn-s'>none of the Gallaudet Eleven</span> <span class='syn-v'>became</span> astronauts, <span class='syn-s'>their courage and openness to these experiments</span> <span class='syn-v'>paved the way</span> for those <span class='syn-rel'>who did go into space</span>."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "• <b>逗點 + which（非限定關代）</b>：代替前面整件事，不可換成 that！<br>• <b>連綴動詞 prove + adj.</b>：<code>proved indispensable</code> 表「結果證明是不可或缺的」，不用被動。<br>• <b>強調助動詞 did</b>：<code>who did go into space</code> 強調「確實」上太空。", "scriptZh": "第三段三大文法：逗點加 which 代替前面整件事，不能改 that；proved indispensable 是連綴動詞加形容詞，不用被動；who did go 裡的 did 用來強調「確實」上太空。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "第三句以 <code>Although S + V, S + V</code> 讓步複句對比，並用 <code>those who...</code> 表示「凡是…的人」。", "scriptZh": "句構看第三句，Although 引導讓步子句，受詞 those who 就是高中必背的「那些…的人」。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "<b>Although</b> 先帶出沒當太空人的遺憾，再以 <b>paved the way</b> 轉為高度肯定與致敬。", "scriptZh": "語氣先帶出淡淡遺憾，隨即轉向高度致敬，肯定幕後英雄為後人鋪路的價值。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>figure out</b>（想出；弄清楚）<br>• <b>prove indispensable for + N/V-ing</b>（證明對…不可或缺）<br>• <b>openness to + N</b>（對…的開放態度）<br>• <b>pave the way for</b>（為…鋪平道路）", "scriptZh": "搭配詞必抄：figure out 想出辦法、indispensable for 不可或缺，還有 Focus on Phrases 必考的 pave the way for 鋪平道路！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "從「實驗過程」推進到<b>「科學成果與歷史影響 (Results & Impact)」</b>，層次分明。", "scriptZh": "寫作架構從實驗過程推進到科學成果與歷史影響，層次非常清楚。"}], "notes": [{"en": ", which + V (單數)", "zh": "非限定關代（代替前面整件事，不可用 that）"}, {"en": "figure out ways to overcome it", "zh": "找出克服它的方法"}, {"en": "prove + adj. (indispensable)", "zh": "證明是（不可或缺的）"}, {"en": "pave the way for + N", "zh": "為…鋪平道路"}, {"en": "those who did + 原V", "zh": "那些確實…的人（did 表強調）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "Several members of the Gallaudet Eleven eventually became NASA astronauts and traveled into space.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p3-s3", "concept": "P3 細節閱讀：Although none of the Gallaudet Eleven became astronauts 表示沒有人成為太空人。", "explain": "原文說 none of the Gallaudet Eleven became astronauts，他們沒有人成為太空人，但為後來者鋪平了道路。"}, {"type": "mc", "badge": "四選一單選", "q": "According to Paragraph 3 (and Key Points), what did the experiments confirm?", "options": ["A. The inner ear plays a key role in motion sickness.", "B. Motion sickness cannot be overcome in space.", "C. Centrifuges are too dangerous for astronauts.", "D. Hearing loss is caused by space travel."], "answer": 0, "clueSentenceId": "p3-s1", "concept": "P3 核心發現：實驗證實了內耳在暈動症中的關鍵角色 (the role of the inner ear in motion sickness)。", "explain": "第一句明確提到：These experiments confirmed the role of the inner ear in motion sickness。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "The volunteers' data proved indispensable, _____ helped NASA solve the problem of motion sickness.", "options": ["A. that", "B. what", "C. which", "D. where"], "answer": 2, "clueSentenceId": "p3-s1", "concept": "P3 文法：逗點後不可用 that，代替前面整件事須用非限定關代 which。", "explain": "逗點後引導非限定關係子句且代替前面整件事，只能選 C. which。"}]}, {"id": "p4", "label": "P4 核心啟發", "shortLabel": "P4", "title": "Paragraph 4：不是儘管，而是因為", "sentences": [{"id": "p4-s1", "en": "These men made a difference, not in spite of their disabilities but because of them.", "zh": "這些人帶來了深遠的影響，不是「儘管」他們有身體障礙，而是「因為」這些障礙。", "markup": "<span class='syn-s'>These men</span> <span class='syn-v'>made</span> a difference, <span class='syn-par'>not in spite of</span> their disabilities <span class='syn-par'>but because of</span> them."}, {"id": "p4-s2", "en": "They did what others could not do because their bodies worked differently.", "zh": "他們做到了別人做不到的事，因為他們的身體運作方式不同。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>did</span> <span class='syn-rel'>what others could not do</span> <span class='syn-par'>because</span> <span class='syn-s'>their bodies</span> <span class='syn-v'>worked</span> differently."}, {"id": "p4-s3", "en": "Under the right circumstances, what seemed like a weakness became a strength.", "zh": "在適當的情況下，看似弱點的特質成了一種優勢。", "markup": "Under the right circumstances, <span class='syn-rel'>what seemed like a weakness</span> <span class='syn-v'>became</span> a strength."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "• <b>not A but B（不是 A 而是 B）</b>：平行連接兩個介系詞片語 <code>in spite of + N</code> 與 <code>because of + N</code>，後面都接<b>名詞</b>！<br>• <b>複合關代 what (= the thing that)</b>：第二句當受詞，第三句 <code>what seemed like a weakness</code> 整串當主詞。", "scriptZh": "最後一段文法看兩個：not A but B 連接 in spite of 跟 because of，兩個都是介系詞片語，只能接名詞；複合關代 what 引導名詞子句，在最後一句整串當主詞。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "第三句 <code>Under the right circumstances</code> 置於句首點出條件，主詞 <code>what seemed like a weakness</code>，動詞 <code>became</code>，受詞補語 <code>a strength</code>，結構俐落有力。", "scriptZh": "最後一句先用介系詞片語設下條件，再把 weakness 跟 strength 兩極對照，結構簡潔有力！"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "以 <b>not in spite of... but because of...</b> 翻轉對「障礙」的刻板印象，從敘事昇華為<b>鼓舞人心的哲理反思</b>。", "scriptZh": "語氣用「不是儘管、而是因為」翻轉刻板印象，昇華成超勵志的人生哲理。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>make a difference</b>（有所作為；產生重大影響）<br>• <b>in spite of + N</b>（儘管 = despite，注意 despite 不可加 of！）<br>• <b>under the right circumstances</b>（在適當的情況下）", "scriptZh": "搭配詞請記牢：make a difference 帶來影響；in spite of 等於 despite，記得 despite 後面千萬別加 of；under the right circumstances 寫作超加分！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "完美的<b>「以小見大」結尾段</b>：提煉普世金句 <code>what seemed like a weakness became a strength</code>，餘韻無窮。", "scriptZh": "結尾段提煉出普世金句，同學們快背起來，馬上抄筆記、挑戰最後一關測驗吧！"}], "notes": [{"en": "make a difference", "zh": "有所作為；產生重大影響"}, {"en": "not A but B", "zh": "不是 A 而是 B（平行對照）"}, {"en": "in spite of + N (= despite + N)", "zh": "儘管；不顧（介系詞片語，後接名詞）"}, {"en": "under the right circumstances", "zh": "在適當的情況下"}, {"en": "what seemed like a weakness", "zh": "看似弱點的特質（what 引導名詞子句當主詞）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The author believes the Gallaudet Eleven succeeded only by hiding their disabilities.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p4-s1", "concept": "P4 核心主旨：他們不是「儘管」有障礙，而是「因為」他們的身體差異才做到別人做不到的事。", "explain": "原文強調 not in spite of their disabilities but because of them，正是因為他們的身體特質，才促成這項偉大貢獻。"}, {"type": "mc", "badge": "四選一單選", "q": "What is the main message of the final sentence in Paragraph 4?", "options": ["A. Everyone should train to become an astronaut.", "B. Weaknesses can never be changed in any situation.", "C. In the right environment, a perceived weakness can turn into a strength.", "D. Science experiments should avoid using volunteers."], "answer": 2, "clueSentenceId": "p4-s3", "concept": "P4 主旨句：Under the right circumstances, what seemed like a weakness became a strength.", "explain": "最後一句點出全篇主旨：在適當的情況下，看似弱點的特質也能成為優勢，故選 C。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "_____ the heavy rain, the students still arrived at school on time.", "options": ["A. Although", "B. In spite of", "C. Because", "D. Despite of"], "answer": 1, "clueSentenceId": "p4-s1", "concept": "P4 文法：the heavy rain 為名詞片語，須用介系詞片語 In spite of（或 Despite，不可加 of）。", "explain": "the heavy rain 是名詞片語，不能用連接詞 Although/Because，且 Despite 不可加 of，故選 B. In spite of。"}]}]};
+const LESSON = {"meta": {"unit": "Day 29", "title": "The Gallaudet Eleven (Part 2)", "subtitle": "化弱勢為力量的太空幕後英雄｜高中英文互動教學影片", "source": "Studio Classroom 空中英語教室 Day 29 (p.55–56)"}, "vocabGroups": {"p1": [{"id": "v-consent", "word": "consent", "pos": "(v)", "ipa": "[kənˈsɛnt]", "zh": "同意；允許", "ex": "He provided information to the media but did not consent to have his name used in their reports."}, {"id": "v-nasa", "word": "NASA", "pos": "(abbr)", "ipa": "[ˈnæsə]", "zh": "美國國家航空暨太空總署", "ex": "The 11 volunteers consented to participate in NASA's experiments."}, {"id": "v-recruit", "word": "recruit", "pos": "(v)", "ipa": "[rɪˈkrut]", "zh": "招聘；徵募", "ex": "Many teams are trying to recruit this star basketball player."}, {"id": "v-behind", "word": "behind the scenes", "pos": "(phr)", "ipa": "", "zh": "幕後地", "ex": "These volunteers worked behind the scenes to help astronauts reach space."}], "p2": [{"id": "v-centrifuge", "word": "centrifuge", "pos": "(n)", "ipa": "[ˈsɛntrəˌfjudʒ]", "zh": "離心機", "ex": "They included spinning the men around in a centrifuge."}, {"id": "v-simulate", "word": "simulate", "pos": "(v)", "ipa": "[ˈsɪmjəˌlet]", "zh": "模擬；模仿", "ex": "These training materials for doctors are meant to simulate what it's like to treat real patients."}, {"id": "v-astronaut", "word": "astronaut", "pos": "(n)", "ipa": "[ˈæstrəˌnɔt]", "zh": "太空人", "ex": "They simulated the forces astronauts would feel when launching into space."}, {"id": "v-rotate", "word": "rotate", "pos": "(v)", "ipa": "[ˈrotet]", "zh": "旋轉，轉動", "ex": "The earth rotates once every 24 hours, which is why we have day and night."}, {"id": "v-spacecraft", "word": "spacecraft", "pos": "(n)", "ipa": "[ˈspesˌkræft]", "zh": "太空船", "ex": "The spacecraft was in space for 90 days."}, {"id": "v-midst", "word": "midst", "pos": "(n)", "ipa": "[mɪdst]", "zh": "中間，當中", "ex": "The bird's red feathers stood out in the midst of the falling snow."}, {"id": "v-gravity", "word": "gravity", "pos": "(n)", "ipa": "[ˈgrævɪti]", "zh": "重力，引力", "ex": "Gravity causes objects to fall to earth and also keeps the earth moving around the sun."}], "p3": [{"id": "v-indispensable", "word": "indispensable", "pos": "(adj)", "ipa": "[ˌɪndɪˈspɛnsəbəl]", "zh": "不可或缺的", "ex": "This part may be small, but it is indispensable for the machine's function."}, {"id": "v-pave", "word": "pave the way", "pos": "(phr)", "ipa": "", "zh": "鋪平道路", "ex": "Their courage and openness to these experiments paved the way for those who did go into space."}, {"id": "v-immune", "word": "immune", "pos": "(adj)", "ipa": "[ɪˈmjun]", "zh": "免疫的", "ex": "It's possible to become immune to some poisons by taking small amounts of them and gradually increasing the amount."}], "p4": [{"id": "v-inspiteof", "word": "in spite of", "pos": "(phr)", "ipa": "", "zh": "儘管；不顧", "ex": "These men made a difference, not in spite of their disabilities but because of them."}, {"id": "v-contradiction", "word": "contradiction", "pos": "(n)", "ipa": "[ˌkɑntrəˈdɪkʃən]", "zh": "矛盾", "ex": "I found a contradiction between two official documents, so I need to figure out which one is correct."}]}, "sections": [{"id": "intro", "label": "🎯 開場總覽", "shortLabel": "開場", "title": "課程開場總覽：化弱勢為力量的太空幕後英雄", "introScriptZh": "哈囉同學們！歡迎來到 Day 29 精讀教室。今天看十一位聽障志願者如何協助 NASA 完成太空魔鬼測試！重點鎖定必考的 So 加形容詞倒裝句型，還有全新的單字點聽集點卡等你集滿喔，準備好筆記本，我們開始囉！", "introScriptEn": "Welcome to Day 29: The Gallaudet Eleven. Let's see how weakness became strength!", "overviewCards": [{"tag": "P1 志願投入", "desc": "十一位志願者不計風險，同意參與 NASA 實驗，為載人太空任務盡一份力。"}, {"tag": "P2 魔鬼測試 & 倒裝句", "desc": "離心機、旋轉室、巨浪小船測試！必考 Usage Tip：So intense were the waves that..."}, {"tag": "P3 關鍵貢獻", "desc": "證實內耳與暈動症的關聯，資訊不可或缺，為太空人鋪平道路。"}, {"tag": "P4 核心啟發", "desc": "not A but B 句型收尾：在對的環境下，看似弱點也能成為最強優勢。"}]}, {"id": "p1", "label": "P1 志願投入", "shortLabel": "P1", "title": "Paragraph 1：無畏未知的太空志願者", "sentences": [{"id": "p1-s1", "en": "The 11 volunteers consented to participate in NASA's experiments, not knowing how the experiments would affect them.", "zh": "這 11 位志願者同意參與美國國家航空暨太空總署的實驗，並不知道這些實驗會如何影響他們。", "markup": "<span class='syn-s'>The 11 volunteers</span> <span class='syn-v'>consented to participate</span> in NASA's experiments, <span class='syn-rel'>not knowing how the experiments would affect them</span>."}, {"id": "p1-s2", "en": "They chose to contribute to the effort to send people into space.", "zh": "他們選擇為將人類送上太空的努力做出貢獻。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>chose to contribute</span> to the effort <span class='syn-rel'>to send people into space</span>."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "<b>否定分詞構句：not + V-ing</b><br>句尾 <code>not knowing how...</code> 由 <code>and they did not know...</code> 簡化，表「在不知道…的情況下」。否定字 <b>not</b> 必須放在 V-ing 前面！<br><span class='tip-inline'>💡 例句：Not knowing what to say, Tom stayed silent.</span>", "scriptZh": "第一段文法，畫起 not knowing！這是否定分詞構句，表伴隨狀態。記住，not 一定要放在 V-ing 前面，絕不能寫 knowing not。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "<code>how the experiments would affect them</code> 為名詞子句當 knowing 的受詞（直述語序）；第二句 <code>to send people into space</code> 為不定詞修飾 <code>the effort</code>。", "scriptZh": "句構方面，how 引導名詞子句當受詞，用直述語序；第二句 to send people into space 是不定詞修飾名詞 the effort。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "從「未知的風險 (not knowing)」轉向「主動奉獻 (chose to contribute)」，營造出<b>敬佩與勇敢</b>的敘事語氣。", "scriptZh": "語氣先點出未知風險，再接主動選擇奉獻，凸顯他們的無畏與勇氣。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>consent to + V / N</b>（同意做…）<br>• <b>participate in</b>（參與…）<br>• <b>contribute to + N / V-ing</b>（對…做出貢獻，to 為介系詞！）", "scriptZh": "搭配詞必背：consent to 同意、participate in 參與，還有 contribute to，to 是介系詞，後面接名詞或 V-ing！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "本段為<b>承上啟下的過渡段</b>：先點出志願者的動機，為下段「高強度魔鬼實驗」鋪陳背景。", "scriptZh": "寫作架構上，這段精簡交代決心，順利銜接下一段的魔鬼測試。"}], "notes": [{"en": "consent to + V / N", "zh": "同意做某事／同意某事"}, {"en": "participate in + N", "zh": "參與…（= take part in）"}, {"en": "not knowing how + S + V", "zh": "否定分詞構句：在不知道如何…的情況下"}, {"en": "contribute to + N / V-ing", "zh": "對…做出貢獻（to 為介系詞）"}, {"en": "the effort to send people into space", "zh": "將人類送上太空的努力（不定詞修飾名詞）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The 11 volunteers knew clearly in advance how NASA's experiments would affect their bodies.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p1-s1", "concept": "P1 細節閱讀：not knowing how the experiments would affect them 表示他們事前並不知道實驗會如何影響身體。", "explain": "原文提到 not knowing how the experiments would affect them，表示他們其實不知道實驗會帶來什麼影響，卻仍勇敢同意參與。"}, {"type": "mc", "badge": "四選一單選", "q": "What is the closest meaning to the word \"consented\" in Paragraph 1?", "options": ["A. refused", "B. agreed", "C. complained", "D. hesitated"], "answer": 1, "clueSentenceId": "p1-s1", "concept": "P1 單字 consent (v) = agree（同意；允許）。", "explain": "consent (v) 意為「同意；允許」，與 agree 同義。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "_____ how the new policy would affect the students, the committee decided to hold a meeting first.", "options": ["A. Knowing not", "B. Not known", "C. Not knowing", "D. Didn't know"], "answer": 2, "clueSentenceId": "p1-s1", "concept": "P1 文法：主動否定分詞構句為 Not + V-ing（not 置於分詞前）。", "explain": "主詞 the committee 主動「不知道」，且分詞構句的否定詞 not 要放在 V-ing 之前，故選 C. Not knowing。"}]}, {"id": "p2", "label": "P2 魔鬼測試", "shortLabel": "P2", "title": "Paragraph 2：高強度實驗與必考倒裝句", "sentences": [{"id": "p2-s1", "en": "The experiments were intense.", "zh": "這些實驗非常劇烈。", "markup": "<span class='syn-s'>The experiments</span> <span class='syn-v'>were</span> intense."}, {"id": "p2-s2", "en": "They included spinning the men around in a centrifuge to simulate the forces astronauts would feel when launching into space.", "zh": "它們包括把這些人放進離心機裡旋轉，以模擬太空人發射升空時會感受到的力道。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>included</span> spinning the men around in a centrifuge to simulate the forces <span class='syn-rel'>(that) astronauts would feel when launching into space</span>."}, {"id": "p2-s3", "en": "They put them in a rotating room for 12 days to see how their bodies would adapt to something like life on a spacecraft.", "zh": "他們把他們關進旋轉室長達 12 天，以觀察他們的身體會如何適應類似太空船上的生活。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>put</span> them in a rotating room for 12 days to see <span class='syn-rel'>how their bodies would adapt to something like life on a spacecraft</span>."}, {"id": "p2-s4", "en": "They also sent them out on a small boat into a part of the ocean that was famous for its waves.", "zh": "他們還派他們搭著小船出海，前往一片以巨浪聞名的海域。", "markup": "<span class='syn-s'>They</span> <span class='syn-par'>also</span> <span class='syn-v'>sent</span> them out on a small boat into a part of the ocean <span class='syn-rel'>that was famous for its waves</span>."}, {"id": "p2-s5", "en": "So intense were the waves that the researchers developed motion sickness and ended the experiment early.", "zh": "海浪如此劇烈，以致研究人員都暈船了，只好提早結束實驗。", "markup": "<span class='syn-par'>So intense</span> <span class='syn-v'>were</span> <span class='syn-s'>the waves</span> <span class='syn-par'>that</span> <span class='syn-s'>the researchers</span> <span class='syn-v'>developed</span> motion sickness <span class='syn-par'>and</span> <span class='syn-v'>ended</span> the experiment early."}, {"id": "p2-s6", "en": "But the Gallaudet Eleven felt fine and even played cards in the midst of it.", "zh": "但加勞德特十一人卻感覺很好，甚至在巨浪當中打起撲克牌。", "markup": "<span class='syn-par'>But</span> <span class='syn-s'>the Gallaudet Eleven</span> <span class='syn-v'>felt</span> fine <span class='syn-par'>and</span> even <span class='syn-v'>played</span> cards in the midst of it."}], "usageTip": {"title": "🔥 Usage Tip：So + adj. + be + S + that... / Such + be + S + that...", "body": "這兩個句型是 <code>so ... that ...</code> 和 <code>such ... that ...</code> 的<b>倒裝形式</b>，表示「如此…以致…」，強調程度之高而導致某種結果。當 <b>so + 形容詞</b> 或 <b>such</b> 置於句首時，主句須採用<b>疑問句式倒裝語序</b>（be 動詞置於主詞之前，或將助動詞移到主詞前）。多見於正式書面語及文學作品。", "exampleEn": "So difficult was the exam that many students left before finishing it.", "exampleZh": "考試如此困難，以致許多學生還沒寫完就離開了。"}, "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點與 Usage Tip (必考倒裝句！)", "content": "<b>So + adj. + be(/aux) + S (+ V) + that ...</b><br>原句：The waves were so intense that...<br>倒裝：<b>So intense were the waves that</b>...<br>👉 <code>Such + be + S + that ...</code> 則強調名詞（片語）的性質或程度。<br><span class='tip-inline'>⭐ 課本例句：So difficult was the exam that many students left before finishing it.</span>", "scriptZh": "第二段是大魔王，紅字這句畫三顆星！So intense were the waves that，這是 Usage Tip 倒裝句！把 So 加形容詞搬到句首，後面主詞跟 be 動詞要倒裝成 were the waves。Such 放句首也會倒裝。背起來課本例句：So difficult was the exam that many students left before finishing it！"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "• <code>the forces (that) astronauts would feel</code>：省略受格關代 that。<br>• <code>when launching into space</code>：副詞子句簡化。<br>• <code>developed... and ended...</code> / <code>felt fine and even played cards</code>：過去式平行結構。", "scriptZh": "句構看兩點：when launching 是簡化的時間副詞子句；後面 developed 配 ended、felt 配 played，都是考點滿滿的過去式平行結構。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "用 <b>also</b> 堆疊三種測試，以 <b>So... that...</b> 拉高張力，最後用 <b>But</b> 反轉：研究員暈船收工，十一人卻淡定打牌！", "scriptZh": "語氣轉折超有戲！倒裝句把巨浪推到頂點，結果一個 But 大反轉，研究員吐到收工，十一人居然在巨浪中打牌！"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>include + V-ing</b>（包括做…）<br>• <b>adapt to + N / V-ing</b>（適應…）<br>• <b>be famous for</b>（以…聞名）<br>• <b>develop motion sickness</b>（產生暈動症）<br>• <b>in the midst of</b>（在…當中）", "scriptZh": "搭配詞速記：include 加 V-ing、adapt to 適應、be famous for 以什麼聞名、develop motion sickness 暈船，以及 in the midst of 在當中。"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "經典<b>「主題句 + 三重舉例 (Rule of Three)」</b>：先一句 <code>The experiments were intense.</code>，再舉離心機、旋轉室、巨浪小船三例，說服力滿分。", "scriptZh": "寫作架構示範了「主題句配三重舉例」，先說實驗劇烈，再用三個具體測試撐起論點，學測作文超好用！"}], "notes": [{"en": "So + adj. + be + S + that-clause", "zh": "如此…以致…（倒裝強調句型）"}, {"en": "Such + be + S + that-clause", "zh": "如此…以致…（強調名詞性質或程度）"}, {"en": "include + V-ing", "zh": "包括（做…）"}, {"en": "adapt to + N / V-ing", "zh": "適應…"}, {"en": "develop motion sickness", "zh": "產生暈動症／暈船"}, {"en": "in the midst of", "zh": "在…當中；正值…之時"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The ocean experiment was ended early because the Gallaudet Eleven got severe motion sickness.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p2-s5", "concept": "P2 細節對比：是研究人員 (the researchers) 暈船而提早結束實驗，加勞德特十一人反而感覺很好還打牌。", "explain": "暈船的是研究人員 (the researchers)，加勞德特十一人 felt fine and even played cards！"}, {"type": "mc", "badge": "四選一單選", "q": "Why did NASA put the volunteers in a rotating room for 12 days?", "options": ["A. To test how long they could stay awake", "B. To see how their bodies would adapt to life like that on a spacecraft", "C. To train them to become official astronauts", "D. To simulate the waves of the ocean"], "answer": 1, "clueSentenceId": "p2-s3", "concept": "P2 實驗目的：觀察身體如何適應類似太空船上的生活 (adapt to something like life on a spacecraft)。", "explain": "第三句明確寫到：to see how their bodies would adapt to something like life on a spacecraft。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題 (Usage Tip)", "q": "So _____ that many students left the room before finishing it.", "options": ["A. the exam was difficult", "B. was difficult the exam", "C. difficult was the exam", "D. difficult the exam was"], "answer": 2, "clueSentenceId": "p2-s5", "concept": "Usage Tip 倒裝公式：So + adj. + be + S + that...（形容詞緊跟 So，be 動詞移至主詞前）。", "explain": "依倒裝公式 So + adj. + be + S + that...，正確語序為 So difficult was the exam that...，故選 C！"}]}, {"id": "p3", "label": "P3 關鍵貢獻", "shortLabel": "P3", "title": "Paragraph 3：不可或缺的研究成果", "sentences": [{"id": "p3-s1", "en": "These experiments confirmed the role of the inner ear in motion sickness, which helped NASA figure out ways to overcome it.", "zh": "這些實驗證實了內耳在暈動症中所扮演的角色，這幫助 NASA 找出克服它的方法。", "markup": "<span class='syn-s'>These experiments</span> <span class='syn-v'>confirmed</span> the role of the inner ear in motion sickness, <span class='syn-rel'>which helped NASA figure out ways to overcome it</span>."}, {"id": "p3-s2", "en": "This information proved indispensable for developing NASA's space program.", "zh": "這項資訊被證明對發展 NASA 的太空計畫是不可或缺的。", "markup": "<span class='syn-s'>This information</span> <span class='syn-v'>proved</span> indispensable for developing NASA's space program."}, {"id": "p3-s3", "en": "Although none of the Gallaudet Eleven became astronauts, their courage and openness to these experiments paved the way for those who did go into space.", "zh": "儘管加勞德特十一人中沒有人成為太空人，但他們的勇氣和對這些實驗的開放態度，為那些真正進入太空的人鋪平了道路。", "markup": "<span class='syn-par'>Although</span> <span class='syn-s'>none of the Gallaudet Eleven</span> <span class='syn-v'>became</span> astronauts, <span class='syn-s'>their courage and openness to these experiments</span> <span class='syn-v'>paved the way</span> for those <span class='syn-rel'>who did go into space</span>."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "• <b>逗點 + which（非限定關代）</b>：代替前面整件事，不可換成 that！<br>• <b>連綴動詞 prove + adj.</b>：<code>proved indispensable</code> 表「結果證明是不可或缺的」，不用被動。<br>• <b>強調助動詞 did</b>：<code>who did go into space</code> 強調「確實」上太空。", "scriptZh": "第三段三大文法：逗點加 which 代替前面整件事，不能改 that；proved indispensable 是連綴動詞加形容詞，不用被動；who did go 裡的 did 用來強調「確實」上太空。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "第三句以 <code>Although S + V, S + V</code> 讓步複句對比，並用 <code>those who...</code> 表示「凡是…的人」。", "scriptZh": "句構看第三句，Although 引導讓步子句，受詞 those who 就是高中必背的「那些…的人」。"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "<b>Although</b> 先帶出沒當太空人的遺憾，再以 <b>paved the way</b> 轉為高度肯定與致敬。", "scriptZh": "語氣先帶出淡淡遺憾，隨即轉向高度致敬，肯定幕後英雄為後人鋪路的價值。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>figure out</b>（想出；弄清楚）<br>• <b>prove indispensable for + N/V-ing</b>（證明對…不可或缺）<br>• <b>openness to + N</b>（對…的開放態度）<br>• <b>pave the way for</b>（為…鋪平道路）", "scriptZh": "搭配詞必抄：figure out 想出辦法、indispensable for 不可或缺，還有 Focus on Phrases 必考的 pave the way for 鋪平道路！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "從「實驗過程」推進到<b>「科學成果與歷史影響 (Results & Impact)」</b>，層次分明。", "scriptZh": "寫作架構從實驗過程推進到科學成果與歷史影響，層次非常清楚。"}], "notes": [{"en": ", which + V (單數)", "zh": "非限定關代（代替前面整件事，不可用 that）"}, {"en": "figure out ways to overcome it", "zh": "找出克服它的方法"}, {"en": "prove + adj. (indispensable)", "zh": "證明是（不可或缺的）"}, {"en": "pave the way for + N", "zh": "為…鋪平道路"}, {"en": "those who did + 原V", "zh": "那些確實…的人（did 表強調）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "Several members of the Gallaudet Eleven eventually became NASA astronauts and traveled into space.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p3-s3", "concept": "P3 細節閱讀：Although none of the Gallaudet Eleven became astronauts 表示沒有人成為太空人。", "explain": "原文說 none of the Gallaudet Eleven became astronauts，他們沒有人成為太空人，但為後來者鋪平了道路。"}, {"type": "mc", "badge": "四選一單選", "q": "According to Paragraph 3 (and Key Points), what did the experiments confirm?", "options": ["A. The inner ear plays a key role in motion sickness.", "B. Motion sickness cannot be overcome in space.", "C. Centrifuges are too dangerous for astronauts.", "D. Hearing loss is caused by space travel."], "answer": 0, "clueSentenceId": "p3-s1", "concept": "P3 核心發現：實驗證實了內耳在暈動症中的關鍵角色 (the role of the inner ear in motion sickness)。", "explain": "第一句明確提到：These experiments confirmed the role of the inner ear in motion sickness。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "The volunteers' data proved indispensable, _____ helped NASA solve the problem of motion sickness.", "options": ["A. that", "B. what", "C. which", "D. where"], "answer": 2, "clueSentenceId": "p3-s1", "concept": "P3 文法：逗點後不可用 that，代替前面整件事須用非限定關代 which。", "explain": "逗點後引導非限定關係子句且代替前面整件事，只能選 C. which。"}]}, {"id": "p4", "label": "P4 核心啟發", "shortLabel": "P4", "title": "Paragraph 4：不是儘管，而是因為", "sentences": [{"id": "p4-s1", "en": "These men made a difference, not in spite of their disabilities but because of them.", "zh": "這些人帶來了深遠的影響，不是「儘管」他們有身體障礙，而是「因為」這些障礙。", "markup": "<span class='syn-s'>These men</span> <span class='syn-v'>made</span> a difference, <span class='syn-par'>not in spite of</span> their disabilities <span class='syn-par'>but because of</span> them."}, {"id": "p4-s2", "en": "They did what others could not do because their bodies worked differently.", "zh": "他們做到了別人做不到的事，因為他們的身體運作方式不同。", "markup": "<span class='syn-s'>They</span> <span class='syn-v'>did</span> <span class='syn-rel'>what others could not do</span> <span class='syn-par'>because</span> <span class='syn-s'>their bodies</span> <span class='syn-v'>worked</span> differently."}, {"id": "p4-s3", "en": "Under the right circumstances, what seemed like a weakness became a strength.", "zh": "在適當的情況下，看似弱點的特質成了一種優勢。", "markup": "Under the right circumstances, <span class='syn-rel'>what seemed like a weakness</span> <span class='syn-v'>became</span> a strength."}], "fivePoints": [{"key": "grammar", "icon": "📘", "label": "1. 文法重點 (Grammar)", "content": "• <b>not A but B（不是 A 而是 B）</b>：平行連接兩個介系詞片語 <code>in spite of + N</code> 與 <code>because of + N</code>，後面都接<b>名詞</b>！<br>• <b>複合關代 what (= the thing that)</b>：第二句當受詞，第三句 <code>what seemed like a weakness</code> 整串當主詞。", "scriptZh": "最後一段文法看兩個：not A but B 連接 in spite of 跟 because of，兩個都是介系詞片語，只能接名詞；複合關代 what 引導名詞子句，在最後一句整串當主詞。"}, {"key": "structure", "icon": "🧩", "label": "2. 句構拆解 (Sentence Structure)", "content": "第三句 <code>Under the right circumstances</code> 置於句首點出條件，主詞 <code>what seemed like a weakness</code>，動詞 <code>became</code>，受詞補語 <code>a strength</code>，結構俐落有力。", "scriptZh": "最後一句先用介系詞片語設下條件，再把 weakness 跟 strength 兩極對照，結構簡潔有力！"}, {"key": "tone", "icon": "🎭", "label": "3. 語氣轉折 (Tone & Transitions)", "content": "以 <b>not in spite of... but because of...</b> 翻轉對「障礙」的刻板印象，從敘事昇華為<b>鼓舞人心的哲理反思</b>。", "scriptZh": "語氣用「不是儘管、而是因為」翻轉刻板印象，昇華成超勵志的人生哲理。"}, {"key": "collocations", "icon": "🔗", "label": "4. 必考搭配詞 (Collocations)", "content": "• <b>make a difference</b>（有所作為；產生重大影響）<br>• <b>in spite of + N</b>（儘管 = despite，注意 despite 不可加 of！）<br>• <b>under the right circumstances</b>（在適當的情況下）", "scriptZh": "搭配詞請記牢：make a difference 帶來影響；in spite of 等於 despite，記得 despite 後面千萬別加 of；under the right circumstances 寫作超加分！"}, {"key": "writing", "icon": "✍️", "label": "5. 寫作架構 (Writing Structure)", "content": "完美的<b>「以小見大」結尾段</b>：提煉普世金句 <code>what seemed like a weakness became a strength</code>，餘韻無窮。", "scriptZh": "結尾段提煉出普世金句，同學們快背起來，馬上抄筆記、挑戰最後一關測驗吧！"}], "notes": [{"en": "make a difference", "zh": "有所作為；產生重大影響"}, {"en": "not A but B", "zh": "不是 A 而是 B（平行對照）"}, {"en": "in spite of + N (= despite + N)", "zh": "儘管；不顧（介系詞片語，後接名詞）"}, {"en": "under the right circumstances", "zh": "在適當的情況下"}, {"en": "what seemed like a weakness", "zh": "看似弱點的特質（what 引導名詞子句當主詞）"}], "quiz": [{"type": "tf", "badge": "是非題", "q": "The author believes the Gallaudet Eleven succeeded only by hiding their disabilities.", "options": ["⭕ True (正確)", "❌ False (錯誤)"], "answer": 1, "clueSentenceId": "p4-s1", "concept": "P4 核心主旨：他們不是「儘管」有障礙，而是「因為」他們的身體差異才做到別人做不到的事。", "explain": "原文強調 not in spite of their disabilities but because of them，正是因為他們的身體特質，才促成這項偉大貢獻。"}, {"type": "mc", "badge": "四選一單選", "q": "What is the main message of the final sentence in Paragraph 4?", "options": ["A. Everyone should train to become an astronaut.", "B. Weaknesses can never be changed in any situation.", "C. In the right environment, a perceived weakness can turn into a strength.", "D. Science experiments should avoid using volunteers."], "answer": 2, "clueSentenceId": "p4-s3", "concept": "P4 主旨句：Under the right circumstances, what seemed like a weakness became a strength.", "explain": "最後一句點出全篇主旨：在適當的情況下，看似弱點的特質也能成為優勢，故選 C。"}, {"type": "bonus", "badge": "🌟 文法彩蛋題", "q": "_____ the heavy rain, the students still arrived at school on time.", "options": ["A. Although", "B. In spite of", "C. Because", "D. Despite of"], "answer": 1, "clueSentenceId": "p4-s1", "concept": "P4 文法：the heavy rain 為名詞片語，須用介系詞片語 In spite of（或 Despite，不可加 of）。", "explain": "the heavy rain 是名詞片語，不能用連接詞 Although/Because，且 Despite 不可加 of，故選 B. In spite of。"}]}]};
+
+const ALL_VOCABS = [
+  ...LESSON.vocabGroups.p1,
+  ...LESSON.vocabGroups.p2,
+  ...LESSON.vocabGroups.p3,
+  ...LESSON.vocabGroups.p4
+];
 
 // ==================== 3. 狀態管理 ====================
 const state = {
@@ -1010,6 +1030,11 @@ const state = {
   noteMaskMode: 'none',
   unlockedIds: new Set(['intro', 'p1']),
   completedQuizIds: new Set(),
+
+  // 單字點聽集點卡狀態
+  stampedVocabIds: new Set(),
+  lastStampedId: null,
+  stampAllNotified: false,
 
   quizAnswers: {},
   wrongConcepts: [],
@@ -1091,6 +1116,78 @@ function speakOnce(text, lang = 'en') {
   if (v) u.voice = v;
   u.rate = state.rate;
   window.speechSynthesis.speak(u);
+}
+
+// ==================== 單字點聽集點邏輯 ====================
+function listenAndStampVocab(vocabId, wordText) {
+  speakOnce(wordText, 'en');
+  const isNew = !state.stampedVocabIds.has(vocabId);
+  if (isNew) {
+    state.stampedVocabIds.add(vocabId);
+    state.lastStampedId = vocabId;
+    updateHeaderStampPill();
+    renderStage();
+
+    const cur = state.stampedVocabIds.size;
+    const total = ALL_VOCABS.length;
+    if (cur === total && !state.stampAllNotified) {
+      state.stampAllNotified = true;
+      showToast(`🎉 太神啦！全課 ${total} 枚單字點聽印章全部集滿！`);
+      if (state.student.checkedIn) {
+        syncProgress('單字點聽集點全數集滿', false);
+      }
+    } else {
+      showToast(`✅ 蓋章成功！「${wordText}」已集點 (${cur}/${total})`);
+    }
+  }
+}
+
+function updateHeaderStampPill() {
+  const cur = state.stampedVocabIds.size;
+  const total = ALL_VOCABS.length;
+  const pill = document.getElementById('header-stamp-pill');
+  if (!pill) return;
+  pill.textContent = cur === total
+    ? `🏆 單字集點滿分：${cur} / ${total}`
+    : `🎟️ 單字集點：${cur} / ${total}`;
+  pill.classList.toggle('complete', cur === total);
+}
+
+function renderStampCardHtml() {
+  const cur = state.stampedVocabIds.size;
+  const total = ALL_VOCABS.length;
+  const pct = Math.round((cur / total) * 100);
+  const allDone = cur === total;
+
+  return `
+    <section class="stamp-card-box ${allDone ? 'all-done' : ''}">
+      <div class="stamp-header">
+        <div class="stamp-title">
+          ${allDone ? '🏆 單字點聽集點卡（全數集滿！）' : '🎟️ 單字點聽集點卡（點聽發音自動蓋章）'}
+        </div>
+        <span class="stamp-counter">已集點 ${cur} / ${total}（${pct}%）</span>
+      </div>
+      <div class="stamp-progress-bar">
+        <div class="stamp-progress-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="stamp-grid">
+        ${ALL_VOCABS.map(v => {
+          const stamped = state.stampedVocabIds.has(v.id);
+          const pop = state.lastStampedId === v.id ? 'just-stamped' : '';
+          const safeWord = JSON.stringify(v.word).replace(/"/g, '&quot;');
+          return `
+            <button type="button" class="stamp-slot ${stamped ? 'stamped' : ''} ${pop}"
+              onclick="listenAndStampVocab('${v.id}', ${safeWord})" title="點擊發音並蓋章">
+              <span class="stamp-icon">${stamped ? '✅' : '🔊'}</span>
+              <span class="stamp-word">${v.word}</span>
+              <span class="stamp-zh">${v.zh}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      ${allDone ? `<div class="stamp-celebrate">🎉 恭喜完成全課 ${total} 個單字片語點聽集點！發音實力大躍進！</div>` : ''}
+    </section>
+  `;
 }
 
 // ==================== 5. 建立播放時間軸與精確時長 ====================
@@ -1246,18 +1343,9 @@ function runCurrentStep(token) {
   }
 
   let needRender = false;
-  if (state.currentSectionId !== step.secId) {
-    state.currentSectionId = step.secId;
-    needRender = true;
-  }
-  if (state.currentPage !== step.page) {
-    state.currentPage = step.page;
-    needRender = true;
-  }
-  if (step.page === 2 && state.page2Mode !== step.mode) {
-    state.page2Mode = step.mode;
-    needRender = true;
-  }
+  if (state.currentSectionId !== step.secId) { state.currentSectionId = step.secId; needRender = true; }
+  if (state.currentPage !== step.page) { state.currentPage = step.page; needRender = true; }
+  if (step.page === 2 && state.page2Mode !== step.mode) { state.page2Mode = step.mode; needRender = true; }
   if (needRender) renderAll();
 
   applyActiveHighlight(step);
@@ -1376,6 +1464,7 @@ function renderAll() {
   renderPageSwitcher();
   renderStage();
   updatePlayBtnUI();
+  updateHeaderStampPill();
 }
 
 function renderParaNav() {
@@ -1400,12 +1489,6 @@ function renderStage() {
   const sec = LESSON.sections.find(s => s.id === state.currentSectionId);
 
   if (sec.id === 'intro') {
-    const allVocab = [
-      ...LESSON.vocabGroups.p1,
-      ...LESSON.vocabGroups.p2,
-      ...LESSON.vocabGroups.p3,
-      ...LESSON.vocabGroups.p4
-    ];
     stage.innerHTML = `
       <div class="stage-top-bar">
         <h2 class="stage-title">${sec.title}</h2>
@@ -1422,14 +1505,16 @@ function renderStage() {
           </div>
         `).join('')}
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <button class="btn btn-primary" onclick="selectSection('p1'); startFromSection('p1');">🚀 直接進入 P1 開始上課</button>
       </div>
-      <div class="section-subhead">📚 全課 Word Bank & Focus on Phrases 總覽（點擊 🔊 聆聽發音）</div>
+      ${renderStampCardHtml()}
+      <div class="section-subhead">📚 全課 Word Bank & Focus on Phrases 單字詳解（點 🔊 發音同步集點）</div>
       <div class="vocab-grid">
-        ${allVocab.map(renderVocabCard).join('')}
+        ${ALL_VOCABS.map(renderVocabCard).join('')}
       </div>
     `;
+    state.lastStampedId = null;
     return;
   }
 
@@ -1461,11 +1546,13 @@ function renderStage() {
           </div>
         `).join('')}
       </div>
-      <div class="section-subhead">🔖 本段 Word Bank / Focus on Phrases（點擊 🔊 發音）</div>
+      <div class="section-subhead">🔖 本段 Word Bank / Focus on Phrases（點 🔊 發音即自動蓋章集點！）</div>
       <div class="vocab-grid">
         ${vocabs.map(renderVocabCard).join('')}
       </div>
+      ${renderStampCardHtml()}
     `;
+    state.lastStampedId = null;
   } else {
     let bodyHtml = '';
     if (state.page2Mode === 'explain') {
@@ -1561,7 +1648,7 @@ function renderStage() {
     stage.innerHTML = `
       <div class="stage-top-bar">
         <h2 class="stage-title">✏️ ${sec.title}</h2>
-        <button class="btn btn-sm" onclick="switchPage(1)">📖 回第 1 頁看課文</button>
+        <button class="btn btn-sm" onclick="switchPage(1)">📖 回第 1 頁看課文與集點卡</button>
       </div>
       <div class="submode-bar">
         <button class="submode-btn ${state.page2Mode === 'explain' ? 'active' : ''}" onclick="setPage2Mode('explain')">💡 五大重點講解</button>
@@ -1575,15 +1662,17 @@ function renderStage() {
 
 function renderVocabCard(v) {
   const safeWord = JSON.stringify(v.word).replace(/"/g, '&quot;');
+  const listened = state.stampedVocabIds.has(v.id);
   return `
-    <div class="vocab-card">
+    <div class="vocab-card ${listened ? 'listened' : ''}">
       <div class="vocab-head">
         <div>
           <span class="vocab-word">${v.word}</span>
           <span class="vocab-pos">${v.pos}</span>
+          ${listened ? '<span class="listened-tag">✓ 已集點</span>' : ''}
           <div class="vocab-ipa">${v.ipa}</div>
         </div>
-        <button class="btn btn-sm" onclick="speakOnce(${safeWord}, 'en')" title="聆聽發音">🔊</button>
+        <button class="btn btn-sm ${listened ? 'btn-green' : ''}" onclick="listenAndStampVocab('${v.id}', ${safeWord})" title="聆聽發音並集點">🔊</button>
       </div>
       <div class="vocab-zh">${v.zh}</div>
       <div class="vocab-ex">${v.ex}</div>
@@ -1610,7 +1699,7 @@ function renderQuizCard(secId, q, qIdx) {
         }).join('')}
       </div>
       ${rec ? `
-        <div class="quiz-feedback show ${rec.solved ? 'ok' : 'err'}">
+        <div class="quiz-feedback ${rec.solved ? 'ok' : 'err'}">
           ${rec.solved
             ? `✅ <strong>答對了！</strong>${q.explain}`
             : `❌ <strong>再想想看喔！</strong>可以回到第 1 頁課文找線索：
@@ -1679,20 +1768,9 @@ function switchPage(p) {
   renderStage();
 }
 
-function setPage2Mode(mode) {
-  state.page2Mode = mode;
-  renderStage();
-}
-
-function toggleSyntax() {
-  state.syntaxOn = !state.syntaxOn;
-  renderStage();
-}
-
-function setNoteMask(mode) {
-  state.noteMaskMode = mode;
-  renderStage();
-}
+function setPage2Mode(mode) { state.page2Mode = mode; renderStage(); }
+function toggleSyntax() { state.syntaxOn = !state.syntaxOn; renderStage(); }
+function setNoteMask(mode) { state.noteMaskMode = mode; renderStage(); }
 
 function answerQuiz(secId, qIdx, optIdx) {
   const sec = LESSON.sections.find(s => s.id === secId);
@@ -1774,9 +1852,7 @@ function showSubtitle(en, zh, shadowTxt) {
   document.getElementById('sub-shadow-wrap').innerHTML = shadowTxt ? `<span class="shadow-pill">${shadowTxt}</span>` : '';
   bar.classList.add('show');
 }
-function hideSubtitle() {
-  document.getElementById('subtitle-bar').classList.remove('show');
-}
+function hideSubtitle() { document.getElementById('subtitle-bar').classList.remove('show'); }
 
 function clearHighlights() {
   document.querySelectorAll('.sentence-item.speaking, .point-card.speaking').forEach(el => el.classList.remove('speaking'));
@@ -1786,28 +1862,18 @@ function applyActiveHighlight(step) {
   clearHighlights();
   if (step.kind === 'en-sent' && step.sentId) {
     const el = document.getElementById(`sent-${step.sentId}`);
-    if (el) {
-      el.classList.add('speaking');
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    if (el) { el.classList.add('speaking'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   } else if (step.kind === 'zh-point' && step.pointKey) {
     const el = document.getElementById(`pt-${step.secId}-${step.pointKey}`);
-    if (el) {
-      el.classList.add('speaking');
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    if (el) { el.classList.add('speaking'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   }
 }
 
 function updatePlayBtnUI() {
   const btn = document.getElementById('btn-play');
-  if (state.isPlaying) {
-    btn.textContent = '🔊 播放中...';
-  } else if (state.isPaused) {
-    btn.textContent = '▶ 繼續播放';
-  } else {
-    btn.textContent = '▶ 播放／繼續';
-  }
+  if (state.isPlaying) btn.textContent = '🔊 播放中...';
+  else if (state.isPaused) btn.textContent = '▶ 繼續播放';
+  else btn.textContent = '▶ 播放／繼續';
 }
 
 function updateProgressUI() {
@@ -1818,14 +1884,12 @@ function updateProgressUI() {
   document.getElementById('time-display').textContent = `${fmtTime(curSec)} / ${fmtTime(state.totalDurationSec)}`;
 }
 
-// ==================== 10. 手機橫式播放（原生 + CSS 90° Fallback） ====================
+// ==================== 10. 手機橫式播放 ====================
 async function toggleLandscape() {
   const btn = document.getElementById('btn-landscape');
   if (!state.landscapeForced) {
     try {
-      if (document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen();
-      }
+      if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
       if (screen.orientation && screen.orientation.lock) {
         await screen.orientation.lock('landscape');
         state.landscapeForced = true;
@@ -1860,10 +1924,12 @@ function calcFirstTryAccuracy() {
 function openAchievementModal(celebrate) {
   const acc = calcFirstTryAccuracy();
   const s = state.student;
+  const stampStr = `${state.stampedVocabIds.size} / ${ALL_VOCABS.length}`;
   document.getElementById('ach-student-info').textContent = s.checkedIn
     ? `學生：${s.className} 班 ${s.seatNumber} 號 ${s.studentName}`
     : '（尚未填寫班級座號，建議於上方簽到欄填寫以便教師後台紀錄）';
   document.getElementById('ach-time').textContent = fmtTime(state.watchedSeconds);
+  document.getElementById('ach-stamps').textContent = stampStr;
   document.getElementById('ach-acc').textContent = acc.pct;
   document.getElementById('ach-done').textContent = `${state.completedQuizIds.size} / 4`;
 
@@ -1877,9 +1943,7 @@ function openAchievementModal(celebrate) {
   document.getElementById('achievement-modal').classList.add('show');
 }
 
-function closeAchievementModal() {
-  document.getElementById('achievement-modal').classList.remove('show');
-}
+function closeAchievementModal() { document.getElementById('achievement-modal').classList.remove('show'); }
 
 function copyLearningLog() {
   const s = state.student;
@@ -1888,6 +1952,7 @@ function copyLearningLog() {
     `【Day 29 The Gallaudet Eleven 學習紀錄】`,
     `班級座號姓名：${s.className || '未填'} 班 ${s.seatNumber || '未填'} 號 ${s.studentName || '未填'}`,
     `累計學習時間：${fmtTime(state.watchedSeconds)} (${state.watchedSeconds} 秒)`,
+    `單字點聽集點：${state.stampedVocabIds.size} / ${ALL_VOCABS.length}`,
     `已通關段落：${state.completedQuizIds.size} / 4`,
     `一次答對率：${acc.text}`,
     `錯題觀念複習：${state.wrongConcepts.length ? state.wrongConcepts.join('；') : '全數一次答對！'}`
@@ -1944,6 +2009,7 @@ function buildPayload(eventType) {
     eventType: eventType,
     currentSection: sec ? sec.label : '開場總覽',
     watchedSeconds: state.watchedSeconds,
+    vocabStamps: `${state.stampedVocabIds.size} / ${ALL_VOCABS.length}`,
     firstTryAccuracy: acc.pct,
     allCompleted: state.completedQuizIds.size >= 4,
     wrongSummary: state.wrongConcepts.length ? state.wrongConcepts.join(' | ') : '無'
@@ -1956,12 +2022,8 @@ function syncProgress(eventType, showMsg) {
 
   if (state.connMode === 'gas') {
     google.script.run
-      .withSuccessHandler(() => {
-        if (showMsg) showToast('☁️ 已成功同步至教師 Google 試算表！');
-      })
-      .withFailureHandler(() => {
-        if (showMsg) showToast('⚠️ 同步失敗，請檢查網路或重新整理');
-      })
+      .withSuccessHandler(() => { if (showMsg) showToast('☁️ 已成功同步至教師 Google 試算表！'); })
+      .withFailureHandler(() => { if (showMsg) showToast('⚠️ 同步失敗，請檢查網路或重新整理'); })
       .recordStudentProgress(payload);
   } else if (state.connMode === 'external') {
     fetch(GAS_WEB_APP_URL, {
@@ -2018,5 +2080,5 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
-index.html
-目前顯示的是「index.html」。
+index-v2.html
+目前顯示的是「index-v2.html」。
